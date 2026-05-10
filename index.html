@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Crisi del '29 — Schema discorsivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --paper: #fdfbf7;
+    --ink: #1c1a16;
+    --ink-light: #4a4640;
+    --ink-dim: #8a8580;
+    --rule: #d6d0c4;
+    --gold: #9a6e2a;
+    --gold-light: #c49a4a;
+    --red: #8b2020;
+    --blue: #1a3a5c;
+    --green-dark: #1e4030;
+    --accent-bg: #f0ebe0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 64px 60px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-light), var(--red), var(--gold-light));
+  }
+
+  .header-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: #f7f4ee;
+    max-width: 800px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  header p.lead {
+    margin-top: 18px;
+    color: #a09a8e;
+    font-size: 14px;
+    max-width: 600px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+
+  .nav-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-right: 4px;
+  }
+
+  nav a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: var(--ink-light);
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 72px;
+    padding-top: 8px;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  /* ── SOTTOSEZIONE ── */
+  .sub {
+    margin-top: 36px;
+  }
+
+  .sub h3 {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── PARAGRAFO ── */
+  p {
+    color: var(--ink-light);
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* ── INLINE MARKS ── */
+  strong, b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  em.term {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  span.date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--red);
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--gold);
+    padding: 18px 22px;
+    margin: 28px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .callout-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .callout p {
+    font-size: 14px;
+    color: var(--ink-light);
+    margin-bottom: 0;
+    line-height: 1.75;
+  }
+
+  /* ── CITAZIONE ── */
+  blockquote {
+    margin: 32px 0;
+    padding: 24px 28px;
+    border-left: 3px solid var(--red);
+    background: var(--paper);
+    border-radius: 0 4px 4px 0;
+  }
+
+  blockquote p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  blockquote cite {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    font-style: normal;
+  }
+
+  /* ── DIVISORE ── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0 0;
+  }
+
+  /* ── TIMELINE INLINE ── */
+  .evento {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .evento-data {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--red);
+    min-width: 90px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .evento-testo {
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    border-left: 1px solid var(--rule);
+    padding-left: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header { padding: 40px 24px 36px; }
+    nav { padding: 12px 24px; }
+    main { padding: 0 24px 80px; }
+    .section { margin-top: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Schema di Storia — Documento di Studio</div>
+  <h1>La <em>Crisi del '29</em> e gli anni Trenta</h1>
+  <p class="lead">Un percorso discorsivo attraverso le cause del crollo di Wall Street, la Grande Depressione, il New Deal di Roosevelt, l'ascesa dei regimi autoritari in Europa, la guerra civile spagnola e la politica estera di Hitler.</p>
+</header>
+
+<nav>
+  <span class="nav-label">Vai a →</span>
+  <a href="#anni20">Anni '20 USA</a>
+  <a href="#cause">Cause della crisi</a>
+  <a href="#crollo">Il crollo</a>
+  <a href="#depressione">Grande Depressione</a>
+  <a href="#newdeal">New Deal</a>
+  <a href="#internazionale">Conseguenze globali</a>
+  <a href="#europa">Europa anni '30</a>
+  <a href="#sdl">Società delle Nazioni</a>
+  <a href="#spagna">Guerra di Spagna</a>
+  <a href="#hitler">Politica di Hitler</a>
+  <a href="#patti">Patti e alleanze</a>
+</nav>
+
+<main>
+
+  <!-- 1 -->
+  <section class="section" id="anni20">
+    <div class="section-label">01 — Contesto</div>
+    <h2>Gli Anni Ruggenti: l'America degli anni Venti</h2>
+
+    <p>Negli anni Venti gli Stati Uniti raggiungono livelli di produttività mai visti prima: il reddito nazionale è altissimo, la produzione industriale e il settore terziario crescono senza sosta, la disoccupazione tocca i minimi storici e il dollaro primeggia su tutte le altre valute mondiali. È il periodo che verrà ricordato come gli <strong>"anni ruggenti"</strong>, un decennio di ottimismo e fiducia illimitata nel progresso.</p>
+
+    <p>In questo clima di euforia, milioni di americani si convincono che la propria vita sia destinata all'arricchimento continuo. Non si limitano a spendere ciò che guadagnano: si indebitano per acquistare i beni tipici della nuova <strong>società di massa</strong>. Le banche concedono mutui con facilità e si diffondono le cosiddette <em class="term">forme di credito al consumo</em> — prestiti personali, rateizzazioni degli acquisti, pagamenti posticipati — strumenti pensati per sostenere i consumi delle famiglie anche al di là delle loro reali disponibilità.</p>
+
+    <p>In questo contesto di espansione e ottimismo, nel <span class="date">1928</span> diventa presidente degli USA <strong>Herbert Hoover</strong>, esponente del Partito Repubblicano. Nel discorso pronunciato prima di essere eletto, Hoover annuncia con sicurezza che il paese è ormai vicino a debellare definitivamente la povertà.</p>
+
+    <div class="sub">
+      <h3>La febbre della Borsa</h3>
+      <p>Negli anni Venti la crescita economica è alimentata in modo sempre più massiccio dallo sviluppo della Borsa. Il numero di cittadini che investono i propri risparmi in azioni cresce costantemente: le società più floride vengono quotate e molti si arricchiscono acquistando titoli in attesa che il loro valore salga. La Borsa di New York guida l'intero mercato finanziario mondiale.</p>
+
+      <p>Il meccanismo funziona finché c'è molta domanda: si trova sempre qualcuno disposto ad acquistare a un prezzo superiore a quello originario, garantendo un profitto al venditore. Per consentire a tutti di partecipare, vengono organizzati metodi di finanziamento che permettono di acquistare titoli senza pagare subito l'intero prezzo, rimandando il saldo al momento della rivendita. In questo modo si diffonde tra la popolazione americana una vera e propria <strong>febbre speculativa</strong>.</p>
+
+      <div class="callout">
+        <div class="callout-label">Definizione — Speculazione finanziaria</div>
+        <p>Il termine "speculare" deriva dal latino e significa <em>osservare</em>. Speculare finanziariamente significa osservare il mercato per cogliere l'occasione propizia: si acquista un bene o un titolo non per usarlo, ma per rivenderlo in futuro a un prezzo maggiorato, lucrando sulla differenza.</p>
+      </div>
+
+      <p>Tra il <span class="date">1924 e il 1929</span> il valore medio dei titoli si <strong>quintuplica</strong>. Lo Stato non interviene per ricondurre il valore dei titoli alla realtà economica delle aziende, lasciando che la spirale speculativa continui indisturbata. Si sta formando una <em class="term">bolla speculativa</em>: quando la domanda di un titolo è eccessiva il prezzo cresce in modo spropositato rispetto al valore reale dell'azienda che rappresenta, e una bolla è sempre destinata a scoppiare.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 2 -->
+  <section class="section" id="cause">
+    <div class="section-label">02 — Analisi</div>
+    <h2>Le cause della crisi</h2>
+
+    <p>La crisi del 1929 non nasce all'improvviso: i suoi segnali premonitori — i <em class="term">prodromi</em> — emergono già nel corso degli anni Venti, ma vengono ignorati o sottovalutati dall'euforia generale.</p>
+
+    <div class="sub">
+      <h3>La sovrapproduzione</h3>
+      <p>Il sistema produttivo fordista — basato sulla produzione di massa — funziona solo se il mercato è in continua espansione. Ma negli Stati Uniti i potenziali acquirenti non aumentano in proporzione alla produzione: le politiche del Partito Repubblicano impediscono a larghi strati della popolazione di emanciparsi dalla povertà, limitando il bacino dei consumatori. Anche il mercato internazionale, soprattutto europeo, si restringe: dopo la crisi post-bellica l'Europa si sta riprendendo e inizia a produrre e consumare i propri beni. Lo stesso problema colpisce l'agricoltura, dove la sovrapproduzione provoca un progressivo calo dei prezzi.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Il credito illusorio</h3>
+      <p>I consumi degli americani non si basano su una ricchezza reale, ma su una <strong>fiducia illusoria</strong> alimentata dalla facilità di accesso al credito. Le famiglie possono comprare quasi tutto a rate, senza possedere realmente il denaro necessario. Questo gonfia artificialmente la domanda, nascondendo la fragilità reale del sistema.</p>
+
+      <p>A peggiorare la situazione c'è la totale mancanza di controllo statale sul sistema bancario, composto da una moltitudine di piccole banche private che concedono prestiti senza adeguate garanzie e senza verificare la solidità finanziaria di chi chiede denaro.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Le speculazioni borsistiche azzardate</h3>
+      <p>Il problema più grave è la totale disconnessione tra il valore dei titoli in Borsa e la salute reale delle aziende che li emettono. Le quotazioni salgono per motivi puramente speculativi, non perché le imprese stiano davvero crescendo. Molti capitali vengono gestiti da uomini d'affari improvvisati e da intermediari di Borsa non autorizzati, privi delle competenze necessarie, indebolendo ulteriormente la stabilità del sistema. La facilità con cui le banche concedono prestiti a tassi irrisori porta anche i piccoli risparmiatori a comprare azioni, spesso del tutto impreparati a gestire i rischi del mercato finanziario. Si tratta, in sostanza, di un gigantesco gioco d'azzardo: si scommette sul rialzo dei titoli senza alcuna base solida.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 3 -->
+  <section class="section" id="crollo">
+    <div class="section-label">03 — L'evento</div>
+    <h2>Il crollo di Wall Street</h2>
+
+    <p>Nell'estate del <span class="date">1929</span> la produzione industriale subisce un primo rallentamento, ma i titoli continuano a salire: il divario tra il valore finanziario e quello reale delle aziende raggiunge un punto insostenibile. La bolla è pronta a scoppiare.</p>
+
+    <div class="evento">
+      <div class="evento-data">24 OTT 1929</div>
+      <div class="evento-testo"><strong>Giovedì Nero.</strong> A Wall Street inizia una vendita irrefrenabile di titoli. I possessori, temendo che i valori ormai gonfiati stiano per crollare, cercano di liberarsene il prima possibile. Il panico si diffonde rapidamente.</div>
+    </div>
+
+    <div class="evento">
+      <div class="evento-data">29 OTT 1929</div>
+      <div class="evento-testo"><strong>Martedì Nero.</strong> In pochi giorni tutti i titoli di Borsa crollano. Immense fortune vengono distrutte nel giro di ore. Vanno in rovina anche i piccoli risparmiatori che avevano investito i propri risparmi nel mercato finanziario.</div>
+    </div>
+
+    <div class="evento">
+      <div class="evento-data">1929–1932</div>
+      <div class="evento-testo">I titoli continuano a scendere per tre anni. Le azioni della <strong>United States Steel</strong> passano da 250 a 22 dollari; quelle della <strong>Chrysler</strong> da 135 a soli 5 dollari.</div>
+    </div>
+
+    <p>Il meccanismo del crollo è quello tipico del panico di mercato: più i prezzi scendono, più i possessori vogliono vendere per salvare il salvabile, e più vendono più i prezzi scendono ulteriormente. Un vortice autoalimentante che non lascia scampo.</p>
+  </section>
+
+  <hr>
+
+  <!-- 4 -->
+  <section class="section" id="depressione">
+    <div class="section-label">04 — Conseguenze</div>
+    <h2>La Grande Depressione e la risposta di Hoover</h2>
+
+    <p>Il crollo di Wall Street non rimane confinato alla Borsa: si trasmette rapidamente all'intera economia reale attraverso una serie di conseguenze negative a catena. I risparmiatori che avevano acquistato azioni a credito non possono più pagare i propri debiti; gli agenti di Borsa, indebitati con le banche, devono dichiarare la propria insolvenza. Gli effetti si trasferiscono al sistema bancario: molte banche sono costrette a chiudere, e il panico si diffonde tra i correntisti, che si affrettano a ritirare i depositi. Le banche superstiti, per conservare le proprie riserve, smettono di concedere prestiti se non in casi del tutto eccezionali.</p>
+
+    <p>Questa riduzione della liquidità ha effetti devastanti sull'<em class="term">economia reale</em> — quella della produzione e distribuzione di beni e servizi. Le aziende, non potendo più accedere al credito per gli investimenti, riducono la produzione, tagliano i salari e licenziano gli operai. Le famiglie americane si trovano progressivamente senza reddito e senza accesso ai mutui bancari, quindi smettono di comprare. Il crollo della domanda provoca un'ulteriore contrazione della produzione industriale, che tra il 1929 e il 1932 diminuisce di quasi il <strong>50%</strong>. La crisi si avvita su sé stessa: la crisi genera altra crisi.</p>
+
+    <p>Anche l'agricoltura è duramente colpita: i prezzi dei prodotti agricoli precipitano, i contadini si indebitano con banche o usurai per continuare l'attività, e spesso non riescono a restituire il denaro, perdendo così le proprie terre. Per tentare di bloccare il calo dei prezzi, molti produttori — sia agricoli che industriali — arrivano all'assurdo di <strong>distruggere i propri raccolti o le proprie merci</strong> pur di ridurre l'offerta.</p>
+
+    <p>L'effetto più grave di tutto questo è la <strong>disoccupazione</strong>: il 25% della popolazione americana resta senza lavoro. Nasce il periodo che verrà ricordato come la <em class="term">Grande Depressione</em>: un'epoca di difficoltà economica, ma anche di profonda crisi sociale e psicologica, in cui gli americani si ritrovano impoveriti e sfiduciati.</p>
+
+    <div class="sub">
+      <h3>La risposta fallimentare di Hoover</h3>
+      <p>Il presidente Hoover è convinto che la soluzione alla crisi debba provenire dal volontarismo del mondo imprenditoriale, senza che il governo federale si imponga con misure coercitive: lo Stato deve limitarsi a dare suggerimenti, mentre gli imprenditori devono autonomamente coordinarsi e cooperare per uscire dalla crisi. Il suo Partito Repubblicano ritiene essenziale mantenere il pareggio del bilancio e non vuole impegnare il governo in spese eccessive.</p>
+
+      <p>Dopo due anni dall'inizio della crisi, con nessun segnale di ripresa, Hoover deve ammettere il fallimento di questa strategia. Decide allora di avviare un programma di prestiti per salvare banche, casse di risparmio e compagnie di assicurazione — il governo interviene nell'economia, ma <strong>solo a favore delle grandi istituzioni finanziarie</strong>, senza fare nulla di concreto per i milioni di cittadini in difficoltà.</p>
+
+      <div class="callout">
+        <div class="callout-label">Concetto chiave — Spesa pubblica</div>
+        <p>La spesa pubblica è l'erogazione di risorse da parte dello Stato per fornire beni e servizi ai cittadini. Quando le entrate superano le uscite si realizza un <strong>surplus</strong>; quando le spese superano le entrate si realizza un <strong>deficit</strong>. La teoria economica prevalente all'epoca imponeva agli stati di tendere al pareggio di bilancio. La Grande Crisi mette radicalmente in discussione questo dogma, aprendo la strada a una nuova concezione del ruolo dello Stato nell'economia.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 5 -->
+  <section class="section" id="newdeal">
+    <div class="section-label">05 — La risposta americana</div>
+    <h2>Roosevelt e il New Deal</h2>
+
+    <div class="sub">
+      <h3>Le elezioni del 1932 e il dibattito sulle cause</h3>
+      <p>Nel <span class="date">1932</span> si svolgono le elezioni presidenziali. Il democratico <strong>Franklin Delano Roosevelt</strong> sfida Hoover in una campagna elettorale di alto livello culturale, al centro della quale c'è una domanda fondamentale: da dove viene questa crisi? Hoover sostiene che la crisi abbia origini europee: il sistema economico americano sarebbe di per sé sano, ma è stato contagiato dalle "maligne eredità" che provengono dall'Europa e dalla Grande Guerra. La soluzione, per lui, è prendere le distanze dall'Europa e tornare ai principi della libera iniziativa economica senza interferenze statali. Roosevelt capovolge questa lettura: la crisi è americana, causata dalle politiche sbagliate del Partito Repubblicano — in particolare dall'assenza di qualsiasi controllo pubblico sull'economia, che ha incoraggiato la speculazione finanziaria. Lo Stato deve assumersi le sue responsabilità e sottoporre l'economia a forme di controllo e pianificazione. Roosevelt vince con una <strong>netta vittoria</strong>.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Chi è Roosevelt</h3>
+      <p>Roosevelt non è un politico improvvisato: ha già collaborato con Wilson, è stato candidato alla vicepresidenza nel 1920 ed è stato governatore dello Stato di New York dal 1929 al 1932, dove ha varato programmi finanziati dallo Stato per assistere i disoccupati — una politica sociale che gli ha guadagnato largo consenso. Con lo slogan <em class="term">New Deal</em> indica un doppio cambiamento: gli USA devono recuperare fiducia e ottimismo, e occorre un nuovo patto con i cittadini, in cui lo Stato offre maggiore protezione e lavora per riequilibrare la distribuzione del reddito. Roosevelt è anche un comunicatore straordinario: ogni settimana parla direttamente alla nazione attraverso la radio, in incontri chiamati <strong>"chiacchierata al caminetto"</strong>, presentando le riforme in corso o le prospettive future — al punto da essere soprannominato "Radio President". È lui ad introdurre il termine <em class="term">liberal</em> nel senso di progressista, favorevole all'intervento pubblico nell'economia.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La base teorica: Keynes</h3>
+      <p>Le politiche del New Deal si fondano sulla teoria economica elaborata dall'economista <strong>John Maynard Keynes</strong>, che sfida frontalmente il liberismo classico. Per Keynes il mercato non è in grado di autoregolarsi — la Grande Crisi ne è la dimostrazione più lampante — e lo Stato deve perciò svolgere un ruolo attivo per dare equilibrio al sistema economico. Keynes non mette in discussione il capitalismo e la proprietà privata, ma sostiene con forza che senza un intervento statale regolatore il sistema è destinato a implodere. Come scriveva l'economista Stuart Chase, il problema era che l'economia veniva guidata dagli <em>"stregoni"</em> — i capitalisti privati convinti che il benessere generale derivasse magicamente dalla loro ricerca del profitto — quando invece avrebbe bisogno di <em>"chirurghi"</em>, cioè di esperti pubblici in grado di gestirla razionalmente.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Gli interventi concreti</h3>
+      <p>Roosevelt abbandona il dogma del pareggio di bilancio e rilancia l'economia attraverso un aumento deciso della spesa pubblica. Sul fronte degli <strong>interventi indiretti</strong>, riforma il sistema creditizio e abbandona il <em class="term">gold standard</em> — il legame tra la moneta americana e la quantità di oro disponibile — per svalutare il dollaro e favorire le esportazioni. L'<em class="term">Agricultural Adjustment Act</em> concede premi in denaro agli agricoltori che limitano volontariamente i propri raccolti, per contrastare la sovrapproduzione. Il <em class="term">National Industrial Recovery Act</em> impone alle aziende un codice di disciplina produttiva con accordi vincolanti, limita la produzione per frenare il calo dei prezzi, abolisce il lavoro minorile e il lavoro nero, e impone salari minimi e orari di lavoro comuni. La riforma fiscale introduce criteri di tassazione progressiva. Il <em class="term">Wagner Act</em> riconosce il diritto all'organizzazione sindacale, il diritto di sciopero e il principio della contrattazione collettiva.</p>
+
+      <p>Sul fronte degli <strong>interventi diretti</strong>, viene istituita la <em class="term">Tennessee Valley Authority</em>, un'agenzia con il compito di sfruttare le risorse idriche del bacino del Tennessee attraverso la costruzione di dighe. La <em class="term">Work Progress Administration</em> crea in otto anni otto milioni di posti di lavoro tramite cantieri pubblici. Il <em class="term">Social Security Act</em> istituisce un sistema pensionistico e assistenziale che include sussidi per i disoccupati e forme di protezione sociale. Vengono finanziate anche iniziative culturali — corsi musicali, orchestre, compagnie teatrali — e lavori di decorazione di edifici pubblici. Nel 1935, con il secondo New Deal, Roosevelt radicalizza ulteriormente le riforme: il <em class="term">Wealth Tax Act</em> aumenta le tasse sui profitti e sui redditi più elevati, suscitando le proteste dei ceti più ricchi. È questa politica che getta le basi del futuro <em class="term">Welfare State</em>: un sistema di politiche pubbliche finalizzato a garantire un tenore di vita dignitoso anche agli strati più poveri della società.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Il bilancio del New Deal</h3>
+      <p>I risultati del New Deal sono, per molti aspetti, inferiori alle aspettative. I livelli di disoccupazione rimangono alti, e nel <span class="date">1937</span> gli USA vengono colpiti da una nuova fase economica negativa, dalla quale usciranno definitivamente solo con l'economia di guerra durante la Seconda Guerra Mondiale. Sul piano sociale, le politiche del New Deal avvantaggiano soprattutto gli strati intermedi della società, senza portare miglioramenti significativi ai più poveri e ai neri. Gli afroamericani sono i primi a essere licenziati e gli ultimi a trovare un nuovo impiego, e il New Deal non fa nulla di concreto per eliminare le discriminazioni razziali sul luogo di lavoro né per affrontare il problema della segregazione razziale — una scelta politica deliberata, per non alienarsi il consenso dei conservatori del Sud all'interno del Partito Democratico. Sul piano politico, il New Deal crea comunque una vasta base di potere per il Partito Democratico, la cosiddetta <em class="term">New Deal Coalition</em>, che riesce a tenere insieme l'ala liberal del Nord e i conservatori tradizionalisti del Sud. Sul piano del pensiero economico, tuttavia, il New Deal produce una vera <strong>rivoluzione della macroeconomia</strong>: scardina i presupposti del liberismo e apre la strada a un nuovo ruolo dello Stato che raggiungerà la sua piena maturazione dopo la Seconda Guerra Mondiale.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 6 -->
+  <section class="section" id="internazionale">
+    <div class="section-label">06 — Impatto globale</div>
+    <h2>Le conseguenze internazionali della crisi</h2>
+
+    <p>Dal <span class="date">1929</span> la crisi innescata dal crollo di Wall Street si diffonde in tutto il mondo, trasformandosi in una crisi del commercio internazionale. Negli anni Venti gli Stati Uniti avevano assunto il ruolo di potenza commerciale egemone a livello mondiale; il loro crollo provoca inevitabilmente una riduzione drastica del flusso di merci e una caduta generalizzata dei prezzi. I governi di tutto il mondo reagiscono alzando barriere doganali per proteggere la propria economia dalla concorrenza estera — un rigido <em class="term">protezionismo</em>. Molti paesi sospendono anche il gold standard e svalutano la propria moneta per rendere le proprie esportazioni più competitive, una strategia però contraddittoria rispetto al protezionismo.</p>
+
+    <p>Le conseguenze sono drammatiche soprattutto in <strong>America Centrale e Meridionale</strong>, dove le economie si basano sulla vendita di materie prime e derrate alimentari agli USA: venendo meno questo commercio, i prezzi crollano e le economie entrano in crisi. I coltivatori arrivano a distruggere i raccolti o a uccidere il bestiame. I paesi con un'economia basata sulla monocoltura subiscono passivamente le conseguenze, mentre le vecchie oligarchie terriere mantengono il potere e i contadini poveri muoiono di fame. I grandi paesi come Brasile, Argentina e Messico tentano invece di reagire promuovendo una diversificazione produttiva e lo sviluppo dell'industria manifatturiera, favorendo la crescita di nuovi strati sociali urbani — ma le conseguenze politiche sono spesso instabilità, rivolte popolari, dittature militari nei paesi più arretrati e regimi totalitari personali in quelli in via di sviluppo.</p>
+
+    <p>In <strong>Europa</strong> la crisi si diffonde inizialmente come crisi creditizia: le industrie americane, prive di liquidità e incapaci di recuperarla dalla vendita dei propri prodotti, richiamano in patria i prestiti concessi agli stati europei. Quando anche l'industria europea entra in crisi, i governi rispondono con tagli alla spesa pubblica e ai servizi, impoverendo ulteriormente gli strati sociali già in difficoltà. Riducendo i salari si riduce il potere d'acquisto delle famiglie, si restringe il mercato interno e la crisi si approfondisce. Solo con il massiccio incremento delle spese militari e il passaggio all'economia di guerra si riuscirà ad uscire da questa spirale.</p>
+
+    <p>Le conseguenze non sono uguali in tutti i paesi. La <strong>Gran Bretagna</strong> è duramente colpita e precipita in una paralisi sociale con oltre tre milioni di disoccupati; il governo laburista di MacDonald tradisce i propri principi tagliando i sussidi ai disoccupati, entrando in conflitto aperto con i sindacati. La <strong>Francia</strong> sembra inizialmente meno colpita grazie alla struttura della sua economia — basata sulla piccola e media proprietà — ma quando crollano le esportazioni entra in crisi anche lei, con una drammatica instabilità politica: tra 1932 e 1934 si succedono cinque governi. La <strong>Germania</strong> è il paese che subisce gli effetti più devastanti: la produzione industriale si dimezza e sei milioni di persone restano disoccupate. È questo terreno di disperazione e umiliazione che permette all'ideologia nazista di attecchire e di conquistare un consenso di massa.</p>
+  </section>
+
+  <hr>
+
+  <!-- 7 -->
+  <section class="section" id="europa">
+    <div class="section-label">07 — Politica europea</div>
+    <h2>L'Europa degli anni Trenta: l'ondata autoritaria</h2>
+
+    <p>Dagli anni Trenta si diffonde in Europa una nuova ondata di regimi autoritari ispirati al modello nazi-fascista, soprattutto nei paesi con una debole tradizione liberale e democratica e un basso livello di sviluppo economico e sociale. In <strong>Polonia</strong> il governo è nelle mani del nazionalista Pilsudski dal 1918, che impone un regime autoritario con un colpo di Stato militare nel 1926. In <strong>Portogallo</strong> Antonio Salazar instaura nel 1933 la dittatura dello <em class="term">Estado Novo</em>. In <strong>Ungheria</strong> Horthy segue l'esempio di Mussolini. In <strong>Austria</strong> Dollfuss stabilisce un regime autoritario nel 1934, sciogliendo sia il partito nazista che quello socialista; viene però assassinato nello stesso anno dai nazisti, che aspirano all'annessione dell'Austria alla Germania. In <strong>Yugoslavia</strong> il re Alessandro I trasforma il governo in senso autoritario per fronteggiare le spinte separatiste croate, appoggiate dall'Italia fascista. In Grecia e Romania si instaurano regimi ispirati rispettivamente al fascismo e al nazionalsocialismo. Nessuno di questi paesi realizza una forma compiuta di totalitarismo paragonabile al regime fascista o nazista, ma assumendoli come modelli ne estendono il prestigio e l'influenza internazionale.</p>
+
+    <p>Anche le grandi democrazie liberali — Gran Bretagna e Francia — vengono investite dalla propaganda nazifascista e dalla crescita di correnti antidemocratiche, ma riescono a conservare le proprie istituzioni. In Francia in particolare, tra il 1932 e il 1934, emergono gruppi di estrema destra come "La Croix de Feu" e "L'Action Française", e nel 1934 queste forze organizzano una marcia sul parlamento, repressa dalla polizia. La risposta della sinistra è inizialmente frammentata: fino a metà degli anni Trenta i partiti comunisti europei si oppongono ai social-democratici, accusati di favorire il fascismo, rendendo impossibile un fronte compatto contro l'avanzata autoritaria. Nel <span class="date">1935</span> l'Internazionale Comunista cambia linea e chiede di formare larghe coalizioni di sinistra — i cosiddetti <em class="term">Fronti Popolari</em>. In Francia il socialista <strong>Léon Blum</strong> guida il Fronte Popolare Francese, che vince le elezioni del 1936 e forma un governo di socialisti e radicali appoggiato dai comunisti. Ma il paese rimane profondamente diviso: le élite industriali e finanziarie si oppongono duramente, e nasce perfino un'organizzazione segreta di stampo fascista, la "Cagoule", che compie azioni violente contro gli oppositori.</p>
+  </section>
+
+  <hr>
+
+  <!-- 8 -->
+  <section class="section" id="sdl">
+    <div class="section-label">08 — Ordine internazionale</div>
+    <h2>La Società delle Nazioni e i fragili equilibri internazionali</h2>
+
+    <p>Alla fine della Prima Guerra Mondiale il presidente americano <strong>Woodrow Wilson</strong> aveva fortemente voluto l'istituzione della <em class="term">Società delle Nazioni</em>, concepita come strumento di cooperazione internazionale e garanzia della pace: i paesi membri avrebbero dovuto difendere l'integrità territoriale di ogni stato aggredito e risolvere le controversie attraverso il negoziato e l'arbitrato. Il paradosso è che gli stessi Stati Uniti non entrarono mai nella Società: il Congresso americano temeva che l'adesione desse ai paesi europei il diritto di interferire negli affari americani, violando il principio del non intervento europeo nel continente americano che reggeva la politica estera statunitense dall'Ottocento.</p>
+
+    <p>La debolezza strutturale della Società delle Nazioni emerge chiaramente nel <span class="date">1931</span>, quando il Giappone occupa militarmente la Mancia — una regione della Cina ricca di ferro e carbone, formalmente cinese ma con una forte presenza economica giapponese (il 75% dei capitali investiti). La crisi del '29 aveva duramente colpito il Giappone, che cerca nell'espansione imperiale una via d'uscita, impegnando le industrie nella produzione di armamenti. La Società delle Nazioni condanna l'intervento giapponese, ma non è in grado di fare nulla di concreto: il Giappone se ne esce indignato per la condanna. Il messaggio è chiaro: la Società è impotente di fronte alle violazioni del diritto internazionale. Il sistema di <em class="term">sanzioni economiche</em> che viene poi elaborato come strumento di pressione sarà applicato per la prima volta, anni dopo, contro l'Italia di Mussolini durante la guerra di Etiopia.</p>
+
+    <div class="sub">
+      <h3>Il Trattato di Rapallo (1922) e la collaborazione tedesco-sovietica</h3>
+      <p>Per rompere il proprio isolamento diplomatico, la Germania si avvicina all'Unione Sovietica: nel <span class="date">1922</span> i due paesi firmano il <em class="term">Trattato di Rapallo</em>, con cui stabiliscono normali relazioni commerciali e la Germania si impegna a non partecipare a nessuna crociata antibolscevica. Una clausola segreta autorizza l'esercito tedesco ad addestrarsi clandestinamente in territorio russo con le armi che il Trattato di Versailles le vietava di possedere. In Germania il ministro degli esteri Rathenau, sostenitore dell'accordo, viene assassinato da nazionalisti di estrema destra che ne denunciano l'origine ebraica. In Russia il generale Tuchacevskij, convinto sostenitore della collaborazione militare, verrà arrestato e fucilato durante la Grande Purga del 1937.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Lo Spirito di Locarno (1925) e la sua fine</h3>
+      <p>Il <span class="date">1° dicembre 1925</span> il cancelliere tedesco Stresemann firma il <em class="term">Trattato di Locarno</em>, con cui la Germania accetta l'assetto territoriale dei confini occidentali stabilito da Versailles — ma non dice nulla sui confini orientali, lasciando intendere che lì sarebbe stata possibile una revisione. Il trattato viene sottoscritto da Germania, Francia, Gran Bretagna, Italia, Belgio e Polonia: tutte le potenze si impegnano a rinunciare alla guerra e ad affidarsi alla Società delle Nazioni per risolvere le controversie. I contemporanei parlano di un "spirito di Locarno", un'atmosfera di speranza e distensione — ma è un'atmosfera precaria. Quando nel <span class="date">1933</span> viene convocata la Conferenza di Ginevra sul disarmo, la Germania di Hitler ritira la propria delegazione ed esce dalla Società delle Nazioni. Lo spirito di Locarno è definitivamente svanito.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 9 -->
+  <section class="section" id="spagna">
+    <div class="section-label">09 — Conflitto</div>
+    <h2>La Guerra Civile Spagnola (1936–1939)</h2>
+
+    <div class="sub">
+      <h3>La Spagna degli anni Venti: un paese in ritardo</h3>
+      <p>Negli anni Venti la Spagna è ancora una regione povera e arretrata: la maggior parte degli abitanti lavora come bracciante nelle grandi tenute o come minatore nelle Asturie, in condizioni disumane e con salari bassissimi. Le uniche zone davvero industrializzate sono il <strong>Paese Basco</strong> e la <strong>Catalogna</strong>, che si sentono profondamente diverse dalla Castiglia e premono sul governo centrale per ottenere autonomia amministrativa. Nel paese sono diffuse numerose associazioni anarchiche, che rappresentano una particolarità della scena politica spagnola rispetto ai paesi industrializzati, dove i partiti e i sindacati marxisti avevano già egemonizzato il movimento dei lavoratori.</p>
+
+      <p>La Spagna è una monarchia costituzionale, ma il parlamento è corrotto e le elezioni vengono sistematicamente falsate. Nel settembre <span class="date">1923</span> il generale <strong>Miguel Primo de Rivera</strong> prende il potere con il pieno appoggio del re Alfonso XIII, ispirandosi esplicitamente a Mussolini. Nel <span class="date">1929</span> arriva la crisi economica; il governo si rivela incapace di gestirla e de Rivera si dimette a gennaio del 1930. L'aprile del <span class="date">1931</span> segna una svolta: le elezioni danno la vittoria ai partiti contrari all'intervento delle forze armate, il re interpreta il risultato come un atto di sfiducia nei suoi confronti e abdica. Viene così proclamata la <strong>Repubblica</strong>, sostenuta da liberali e socialisti.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La Repubblica e le forze che la combattono</h3>
+      <p>La nuova costituzione repubblicana è fortemente laica: dichiara che lo Stato spagnolo non ha religione ufficiale, ammette il divorzio, scioglie la Compagnia di Gesù e toglie agli ecclesiastici il diritto di gestire l'insegnamento, affidando allo Stato la gestione diretta dell'istruzione pubblica. Questa impostazione suscita l'immediata e furente opposizione della destra cattolica e tradizionalista, che si organizza in due correnti. La prima, dei <em class="term">Catastrofisti</em>, è favorevole a un intervento immediato e drastico per eliminare la Repubblica nel più breve tempo possibile: il suo esponente principale è <strong>José Antonio Primo de Rivera</strong>, figlio del generale, che fonda la <em class="term">Falange Española</em>, finanziata da Mussolini e organizzata sul modello dello squadrismo fascista. La seconda corrente, degli <em class="term">Accidentalisti</em>, considera la democrazia un ostacolo temporaneo da smontare con gradualità attraverso la via legale: il suo leader è <strong>Gil-Robles</strong>, fondatore del movimento CEDA e acclamato dai suoi seguaci come "Jefe" — il Capo. Nel <span class="date">1933</span> le destre vincono le elezioni e iniziano subito i conflitti sociali: imprenditori e agrari licenziano operai e contadini o riducono i salari, certi di avere lo Stato dalla loro parte. I durissimi scontri nelle Asturie vengono repressi dal generale <strong>Francisco Franco</strong>. Alle elezioni del <span class="date">1936</span> la sinistra si presenta finalmente unita e compatta, vince per pochi voti ma ottiene una grande maggioranza parlamentare. Per le forze di estrema destra questo risultato è la prova definitiva che la strategia legalitaria di Gil-Robles non funziona.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La rivolta del luglio 1936</h3>
+      <p>L'esercito si ribella il <span class="date">17 e 18 luglio 1936</span>. Franco emerge come capo del fronte nazionalista, ma le sue truppe sono stanziate in Marocco e devono essere trasferite nella penisola iberica: si rivolge a Mussolini e Hitler, che inviano gli aerei necessari per il trasferimento. Le truppe di Franco attaccano Toledo per liberare i rivoltosi asserragliati nella fortezza dell'Alcázar, assediati dai repubblicani. L'Andalusia viene rapidamente conquistata dai nazionalisti, che instaurano una durissima repressione contro sindacalisti, dirigenti, militanti e simpatizzanti dei partiti di sinistra. A settembre, con l'aiuto italiano, i franchisti conquistano Maiorca. Il Paese Basco, pur essendo a maggioranza cattolica — e quindi lontano dal laicismo repubblicano — si schiera con la Repubblica perché è l'unica forza che può garantirgli l'autonomia amministrativa. Madrid e Barcellona restano in mano alla Repubblica, dove viene organizzata la resistenza militare attraverso milizie operaie improvvisate: i partiti si procurano le armi dalle caserme e le distribuiscono ai lavoratori, e inizialmente anche le donne si armano, in un gesto sconvolgente per la mentalità tradizionale spagnola. Madrid viene bombardata dall'aviazione italiana e tedesca — una tattica che anticiperà quella della Seconda Guerra Mondiale — con bombe concentrate sui quartieri operai.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La dimensione internazionale: una guerra nella guerra</h3>
+      <p>La guerra civile spagnola assume rapidamente una dimensione internazionale e ideologica: diventa il simbolo della lotta tra fascismo e antifascismo. L'<strong>Italia e la Germania</strong> sostengono Franco con aerei, armi e truppe — formalmente negando la propria partecipazione per non trascinare tutti gli altri stati europei nel conflitto. L'<strong>URSS</strong> invia armi e consiglieri militari ai repubblicani, ma Stalin — al contrario di Mussolini e Hitler — chiede che le sue armi vengano pagate in oro. Il movimento comunista internazionale si mobilita creando le <em class="term">Brigate Internazionali</em>, formate da volontari antifascisti provenienti da tutta Europa e dagli USA, coordinate dal Comintern. <strong>Francia e Inghilterra</strong>, invece, scelgono la non-ingerenza, illudendosi di poter evitare una guerra europea restando neutrali.</p>
+
+      <p>La guerra ha una valenza simbolica anche per gli italiani: nella <strong>battaglia di Guadalajara</strong> il battaglione Garibaldi — formato da volontari italiani antifascisti — si scontra direttamente con le truppe inviate da Mussolini, il "Corpo Truppe Volontarie". Questa battaglia viene definita "una guerra civile nella guerra civile". Svoltasi nel 1937, è vinta dai repubblicani e rappresenta la <strong>prima sconfitta militare del fascismo</strong> da parte di forze popolari.</p>
+
+      <p>Anche la <strong>Chiesa</strong> è coinvolta nel conflitto in modo tutt'altro che unitario. Il clero basco sostiene la Repubblica, mentre il resto della chiesa spagnola si schiera con i ribelli. Il Congresso di Burgos vede l'Azione Cattolica applaudire l'"alzamiento" — il tentativo di colpo di Stato. Nel 1937 la Santa Sede riconosce ufficialmente Franco. Dall'altra parte, per i repubblicani gli ecclesiastici sono nemici: tutte le chiese di Barcellona vengono distrutte o profanate e circa 6.800 religiosi vengono uccisi in tutta la Spagna. La notizia si diffonde in Europa e 700 cattolici irlandesi si arruolano con Franco; ma alcuni cattolici denunciano anche le violenze compiute dai franchisti, rifiutando di identificare il generale con la causa della fede cristiana.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Guernica e la fine della guerra</h3>
+      <p>Il <span class="date">26 aprile 1937</span> il generale tedesco Von Richthofen ordina il bombardamento di un ponte vicino alla città di Guernica, nel Paese Basco, per impedire alle truppe repubblicane in fuga di raggiungere Bilbao e riorganizzarsi. Il risultato è devastante: alcune bombe cadono sulla città e gli incendi, alimentati dal vento, diventano incontrollabili. Il bombardamento di Guernica non è il primo della guerra — Madrid era già stata bombardata in precedenza — ma diventa il suo simbolo più universalmente noto, anche grazie al celebre dipinto di Pablo Picasso.</p>
+
+      <p>Tra il 1938 e il 1939 la Repubblica perde progressivamente territorio. A gennaio del <span class="date">1939</span> i franchisti entrano a Barcellona; a marzo entrano a Madrid, ponendo fine alla guerra civile spagnola. La principale conseguenza della guerra sul piano internazionale è l'avvicinamento definitivo tra Germania e Italia: nasce un blocco nazifascista in Europa, suggellato già nel <span class="date">1936</span> dall'<em class="term">Asse Roma-Berlino</em>.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 10 -->
+  <section class="section" id="hitler">
+    <div class="section-label">10 — Espansionismo tedesco</div>
+    <h2>La politica estera di Hitler</h2>
+
+    <p>Dopo l'ascesa al potere nel <span class="date">1933</span>, Hitler persegue due obiettivi fondamentali in politica estera: modificare l'assetto territoriale imposto dal Trattato di Versailles e espandersi verso est, conquistando lo <em class="term">spazio vitale</em> necessario alla supremazia tedesca, il che comportava inevitabilmente la sconfitta dell'URSS. Nel <span class="date">1936</span> sottoscrive con il Giappone il <em class="term">Patto Anti-Comintern</em>, a cui nel 1937 aderisce anche l'Italia: si delinea così la coalizione Roma-Tokyo-Berlino che sarà determinante nella Seconda Guerra Mondiale.</p>
+
+    <div class="sub">
+      <h3>L'Anschluss (1938) e la questione austriaca</h3>
+      <p>Il contrasto tra Italia e Germania sull'indipendenza dell'Austria aveva già creato tensioni: dopo la dissoluzione dell'impero asburgico il governo austriaco aveva chiesto di unirsi alla Germania sulla base del principio di nazionalità, ma la richiesta era stata respinta. Nel <span class="date">1934</span> i nazisti austriaci avevano tentato un colpo di Stato assassinando il cancelliere Dollfuss: Hitler voleva accelerare l'espansione del Terzo Reich annettendo l'Austria, ma si era scontrato con Mussolini, che rivendicava la propria influenza nell'Europa danubiana e aveva inviato divisioni al Brennero per difendere l'indipendenza austriaca. Con il passare del tempo, e con il progressivo avvicinamento tra i due regimi consolidato dalla guerra di Spagna, Mussolini abbandona le sue riserve. Nel <span class="date">marzo 1938</span> le truppe tedesche entrano a Vienna senza incontrare alcuna opposizione — al governo c'è il leader nazista austriaco Seyss-Inquart — e un plebiscito popolare sancisce l'annessione. L'Austria entra nel Terzo Reich tedesco. France e Inghilterra reagiscono con il silenzio, fedeli alla linea dell'<em class="term">appeasement</em> sostenuta dal premier britannico <strong>Neville Chamberlain</strong>, convinto che l'aggressività nazista potesse essere contenuta attraverso la via diplomatica senza ricorrere alle armi.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La crisi dei Sudeti e la Conferenza di Monaco (1938)</h3>
+      <p>Il successivo obiettivo di Hitler è la Cecoslovacchia, uno stato democratico che ospita nella regione dei Sudeti una consistente minoranza tedesca. Si è formato lì un partito che chiede l'autonomia e guarda con favore all'obiettivo di costruire il Grande Reich. Il governo cecoslovacco è disposto a concedere l'autonomia amministrativa, ma non quella politica. La pressione tedesca cresce: nel maggio del <span class="date">1938</span> il governo di Praga mobilita l'esercito. Chamberlain convince anche il premier francese Daladier a proseguire nella politica dell'appeasement. Hitler annuncia che il 1° ottobre avrebbe invaso la regione. In settembre si tiene la <em class="term">Conferenza di Monaco</em>, in cui Mussolini funge da mediatore tra le democrazie liberali e la Germania. La decisione sul destino della Cecoslovacchia viene presa <strong>senza che i rappresentanti cecoslovacchi siano presenti al tavolo</strong>: viene concordata l'acquisizione nazista dei Sudeti in cambio dell'impegno tedesco a ricorrere solo alla via diplomatica per risolvere le future controversie con l'Inghilterra. Chamberlain torna a Londra convinto di aver garantito la pace. Ma nel <span class="date">marzo 1939</span> l'esercito tedesco invade l'intera Cecoslovacchia, usando come pretesto le tensioni tra cechi e slovacchi: la Boemia e la Moravia vengono incorporate nel Reich, la Slovacchia diventa uno stato formalmente indipendente ma di fatto asservito alla Germania nazista.</p>
+
+      <blockquote>
+        <p>Il Regno Unito e la Francia potevano scegliere tra la guerra e il disonore. Hanno scelto il disonore, e avranno la guerra.</p>
+        <cite>— Winston Churchill, critica alla politica dell'appeasement dopo la Conferenza di Monaco, 1938</cite>
+      </blockquote>
+    </div>
+
+    <div class="sub">
+      <h3>Il Fronte di Stresa e la sua dissoluzione</h3>
+      <p>Nel <span class="date">1935</span> un plebiscito aveva deciso l'annessione alla Germania della regione della Saar, e Hitler aveva reintrodotto la coscrizione obbligatoria, avviando la costruzione della potente <em class="term">Wehrmacht</em> e della <em class="term">Luftwaffe</em>. L'indignazione di Italia e delle altre potenze europee si era tradotta nella Conferenza di Stresa, che sembrava aver creato un fronte compatto per arginare la Germania. Ma il <em class="term">Fronte di Stresa</em> era fragile per definizione: la Francia cercava un accordo separato con l'URSS, la Gran Bretagna firmava un accordo navale bilaterale con la Germania credendo di poter contenere la potenza sovietica, e l'Italia perseguiva i propri obiettivi espansionistici che la stavano inevitabilmente avvicinando alla Germania. Il fronte si dissolse rapidamente.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- 11 -->
+  <section class="section" id="patti">
+    <div class="section-label">11 — Le alleanze</div>
+    <h2>Patti e alleanze verso la Seconda Guerra Mondiale</h2>
+
+    <div class="sub">
+      <h3>L'Asse Roma-Berlino e il Patto d'Acciaio</h3>
+      <p>La comune partecipazione alla guerra civile spagnola avvicina definitivamente Italia e Germania: nel <span class="date">1936</span> nasce l'<em class="term">Asse Roma-Berlino</em>, un sistema di accordi sottoscritti tra i due governi. Hitler aveva sempre guardato al fascismo come a un modello per il nazionalsocialismo e desiderava un rapporto privilegiato con Mussolini. Per rafforzare questo asse, nel frattempo, nel <span class="date">aprile 1939</span> l'Italia invade l'Albania: Mussolini ritiene l'area balcanica una potenziale zona di espansione, da cui controllare tutto il Mediterraneo, ma l'invasione deteriora ulteriormente i rapporti con Francia e Inghilterra e rafforza l'intesa con la Germania. Il sodalizio nazifascista viene ratificato ufficialmente nel <span class="date">maggio 1939</span> con il <em class="term">Patto d'Acciaio</em>: le due potenze si garantiscono reciproco appoggio militare in caso di guerra. Mussolini spera che il conflitto non sia imminente — e Hitler gli ha dato rassicurazioni in questo senso — ma le cose stanno andando in tutt'altra direzione.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Il Patto Ribbentrop-Molotov (agosto 1939)</h3>
+      <p>Dopo la guerra civile spagnola e l'esclusione dalla Conferenza di Monaco, l'URSS si trova in una posizione di isolamento diplomatico. Francia e Inghilterra, rendendosi conto del pericolo nazista, cercano un riavvicinamento, ma le trattative procedono con troppa esitazione. La diplomazia tedesca li anticipa: nell'<span class="date">agosto 1939</span> Germania e URSS firmano il <em class="term">Patto Ribbentrop-Molotov</em>, un accordo di non aggressione reciproca che lascia increduli i comunisti occidentali, che erano stati chiamati ad allearsi con tutte le forze di sinistra contro il nazifascismo. L'URSS accetta l'accordo per due ragioni: allontanare la minaccia immediata di una guerra e sperare di sfruttare l'aggressività nazista contro i paesi capitalisti dell'Ovest. Dal canto suo, Hitler vuole evitare la guerra su due fronti che aveva distrutto la Germania nella Prima Guerra Mondiale — ma nei suoi piani l'attacco all'URSS è solo rimandato, non cancellato.</p>
+    </div>
+
+    <div class="sub">
+      <h3>La Polonia e la fine dell'appeasement</h3>
+      <p>Nel <span class="date">marzo 1939</span> la Germania chiede al governo polacco di consentire l'annessione al Reich della città libera di Danzica e il diritto di attraversare il cosiddetto "corridoio polacco" — un territorio che separava la Prussia orientale dalla Germania. La Polonia rifiuta, e Hitler annuncia i preparativi militari per l'invasione. È il punto di rottura definitivo: in un discorso davanti alla Camera dei Comuni, Chamberlain dichiara l'intenzione del governo britannico di difendere la sovranità della Polonia. L'era dell'appeasement è ufficialmente finita — anche se, come Churchill aveva avvertito, la guerra era già alle porte.</p>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
